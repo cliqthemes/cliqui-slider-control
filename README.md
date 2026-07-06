@@ -6,6 +6,8 @@ feature set: single or dual-handle (range), horizontal/vertical, ticks,
 tooltips, logarithmic scale, RTL, keyboard + touch support, all with zero
 runtime dependencies at its core.
 
+**[Live demo →](https://cliqthemes.github.io/cliqui-slider-control/)**
+
 ## Installation
 
 ```bash
