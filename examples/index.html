@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cliq-slider-control — examples</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="/src/styles/index.css" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px 100px;
+      color: #1c1c1f;
+    }
+    h2 { margin-top: 56px; padding-top: 12px; border-top: 1px solid #ececee; }
+    .field { margin: 48px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 20px; font-size: 14px; }
+    pre { background: #f4f4f5; padding: 8px 12px; border-radius: 4px; font-size: 12px; }
+    p.hint { font-size: 13px; color: #6b6b70; margin: 8px 0 0; }
+    code { background: #f4f4f5; padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+
+    .demo-styled-slider {
+      --cui-slider-track-bg: #fbe2d8;
+      --cui-slider-selection-bg: #e0704f;
+      --cui-slider-handle-border: #e0704f;
+      --cui-slider-handle-border-focus: #f0a58a;
+      --cui-slider-focus-ring: 0 0 0 4px rgba(224, 112, 79, 0.18);
+      --cui-slider-handle-size: 28px;
+      --cui-slider-track-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>cliq-slider-control — examples</h1>
+
+  <h2>1. Basic single-value slider</h2>
+  <div class="field">
+    <label for="basic">Volume</label>
+    <input id="basic" type="text" />
+    <pre id="basic-out">value: 40</pre>
+  </div>
+
+  <h2>2. Range (dual-handle) — formatted as currency</h2>
+  <div class="field">
+    <label for="price">Property price range</label>
+    <input id="price" type="text" />
+    <pre id="price-out">value: $2,360 - $456,000</pre>
+    <p class="hint"><code>formatter</code> controls the tooltip text; the same function is reused below to format the output line — see the JS.</p>
+  </div>
+
+  <h2>2b. Range — two separate always-visible values (<code>tooltip: 'always', tooltipSplit: true</code>)</h2>
+  <div class="field">
+    <label for="price-split">Property price range (split)</label>
+    <input id="price-split" type="text" />
+  </div>
+
+  <h2>2c. Range — one combined always-visible value (<code>tooltip: 'always'</code>)</h2>
+  <div class="field">
+    <label for="price-combined">Property price range (combined)</label>
+    <input id="price-combined" type="text" />
+  </div>
+
+  <h2>3. Ticks + tick labels</h2>
+  <div class="field">
+    <label for="ticks">Satisfaction</label>
+    <input id="ticks" type="text" />
+  </div>
+
+  <h2>4. Vertical orientation</h2>
+  <div class="field">
+    <label for="vertical">Height</label>
+    <input id="vertical" type="text" />
+  </div>
+
+  <h2>5. Logarithmic scale</h2>
+  <div class="field">
+    <label for="log">Frequency (Hz)</label>
+    <input id="log" type="text" />
+    <p class="hint">min=20, max=20000 — moving the handle halfway lands near 630Hz, not 10010Hz.</p>
+  </div>
+
+  <h2>6. Custom formatter + always-visible tooltip</h2>
+  <div class="field">
+    <label for="formatted">Discount</label>
+    <input id="formatted" type="text" />
+  </div>
+
+  <h2>7. Disabled</h2>
+  <div class="field">
+    <label for="disabled">Locked</label>
+    <input id="disabled" type="text" />
+  </div>
+
+  <h2>8. jQuery plugin</h2>
+  <div class="field">
+    <label for="jquery-demo">Brightness ($.fn.cuiSlider)</label>
+    <input id="jquery-demo" type="text" />
+    <pre id="jquery-out">value: 60</pre>
+  </div>
+
+  <h2>9. Dark theme</h2>
+  <div class="field">
+    <label for="dark">Dark themed</label>
+    <input id="dark" type="text" />
+  </div>
+
+  <h2>10. Custom styling (track color, handle size)</h2>
+  <div class="field">
+    <label for="styled">Custom styled</label>
+    <input id="styled" type="text" />
+    <p class="hint">
+      Scoped via the <code>className</code> option + a CSS rule overriding
+      <code>--cui-slider-selection-bg</code>, <code>--cui-slider-handle-size</code>
+      and <code>--cui-slider-track-size</code> — see the &lt;style&gt; block above.
+    </p>
+  </div>
+
+  <script type="module">
+    import { CuiSlider } from '/src/index.js';
+    import { registerJQueryPlugin } from '/src/jquery/index.js';
+
+    registerJQueryPlugin(window.jQuery);
+
+    // 1. Basic
+    const basic = new CuiSlider('#basic', { min: 0, max: 100, step: 5, value: 40 });
+    basic.on('change', ({ newValue }) => {
+      document.getElementById('basic-out').textContent = `value: ${newValue}`;
+    });
+
+    // 2. Range, formatted as currency ($2,360 - $456,000-style)
+    const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    function formatPriceRange([low, high]) {
+      return `${currency.format(low)} - ${currency.format(high)}`;
+    }
+    const price = new CuiSlider('#price', {
+      min: 0,
+      max: 500000,
+      step: 1000,
+      value: [2360, 456000],
+      formatter: formatPriceRange,
+    });
+    price.on('change', ({ newValue }) => {
+      document.getElementById('price-out').textContent = `value: ${formatPriceRange(newValue)}`;
+    });
+
+    // formatter is called two different ways in range mode: with the full
+    // [low, high] pair for the combined tooltip, and — only when
+    // tooltipSplit is on — with a single handle's plain number for that
+    // handle's own tooltip. Handle both shapes (see README: "The formatter
+    // function's two call shapes").
+    function formatPrice(value) {
+      return Array.isArray(value) ? formatPriceRange(value) : currency.format(value);
+    }
+
+    // 2b. Range, two separate always-visible tooltips (one per handle)
+    new CuiSlider('#price-split', {
+      min: 0,
+      max: 500000,
+      step: 1000,
+      value: [2360, 456000],
+      tooltip: 'always',
+      tooltipSplit: true,
+      formatter: formatPrice,
+    });
+
+    // 2c. Range, one combined always-visible tooltip
+    new CuiSlider('#price-combined', {
+      min: 0,
+      max: 500000,
+      step: 1000,
+      value: [2360, 456000],
+      tooltip: 'always',
+      formatter: formatPrice,
+    });
+
+    // 3. Ticks
+    new CuiSlider('#ticks', {
+      min: 0,
+      max: 100,
+      value: 50,
+      ticks: [0, 25, 50, 75, 100],
+      ticksLabels: ['Poor', 'Fair', 'Okay', 'Good', 'Great'],
+      ticksSnapBounds: 5,
+    });
+
+    // 4. Vertical
+    new CuiSlider('#vertical', { orientation: 'vertical', min: 0, max: 200, value: 120 });
+
+    // 5. Logarithmic
+    new CuiSlider('#log', {
+      scale: 'logarithmic',
+      min: 20,
+      max: 20000,
+      step: 1,
+      value: 1000,
+      formatter: (v) => `${Math.round(v)} Hz`,
+    });
+
+    // 6. Custom formatter, always-visible tooltip
+    new CuiSlider('#formatted', {
+      min: 0,
+      max: 100,
+      value: 25,
+      tooltip: 'always',
+      formatter: (v) => `${v}% off`,
+    });
+
+    // 7. Disabled
+    new CuiSlider('#disabled', { min: 0, max: 100, value: 70, enabled: false });
+
+    // 8. jQuery
+    $('#jquery-demo').cuiSlider({ min: 0, max: 100, value: 60 });
+    $('#jquery-demo').on('change', function () {
+      document.getElementById('jquery-out').textContent = `value: ${$(this).cuiSlider('getValue')}`;
+    });
+
+    // 9. Dark theme
+    new CuiSlider('#dark', { min: 0, max: 100, value: 50, theme: 'dark' });
+
+    // 10. Custom styling via className + CSS variable overrides
+    new CuiSlider('#styled', { min: 0, max: 100, value: 65, className: 'demo-styled-slider' });
+  </script>
+</body>
+</html>

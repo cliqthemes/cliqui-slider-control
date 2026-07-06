@@ -1,0 +1,37 @@
+/*
+ * Dark theme. Does NOT apply automatically page-wide — every instance
+ * defaults to `theme: 'light'`. Dark only kicks in per-instance, via:
+ *   - `theme: 'dark'` -> always dark, matching [data-theme='dark'] below
+ *   - `theme: 'auto'` -> follows the OS, matching [data-theme='auto'] below
+ */
+[data-theme='dark'] {
+  --cui-slider-track-bg: #383c40;
+  --cui-slider-selection-bg: #8ba3b8;
+  --cui-slider-highlight-bg: rgba(139, 163, 184, 0.3);
+  --cui-slider-handle-bg: #1c1e21;
+  --cui-slider-handle-border: #8ba3b8;
+  --cui-slider-handle-border-focus: #a8bece;
+  --cui-slider-focus-ring: 0 0 0 4px rgba(168, 190, 206, 0.22);
+  --cui-slider-tick-bg: #4a4f54;
+  --cui-slider-tick-active-bg: #8ba3b8;
+  --cui-slider-tick-label-color: #8e959c;
+  --cui-slider-tooltip-bg: #e8e8ea;
+  --cui-slider-tooltip-color: #1c1c1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='auto'] {
+    --cui-slider-track-bg: #383c40;
+    --cui-slider-selection-bg: #8ba3b8;
+    --cui-slider-highlight-bg: rgba(139, 163, 184, 0.3);
+    --cui-slider-handle-bg: #1c1e21;
+    --cui-slider-handle-border: #8ba3b8;
+    --cui-slider-handle-border-focus: #a8bece;
+    --cui-slider-focus-ring: 0 0 0 4px rgba(168, 190, 206, 0.22);
+    --cui-slider-tick-bg: #4a4f54;
+    --cui-slider-tick-active-bg: #8ba3b8;
+    --cui-slider-tick-label-color: #8e959c;
+    --cui-slider-tooltip-bg: #e8e8ea;
+    --cui-slider-tooltip-color: #1c1c1f;
+  }
+}

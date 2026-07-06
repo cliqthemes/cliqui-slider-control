@@ -1,0 +1,255 @@
+:root {
+  --cui-slider-track-bg: #e4e4e7;
+  --cui-slider-selection-bg: #445870;
+  --cui-slider-highlight-bg: rgba(68, 88, 112, 0.25);
+  --cui-slider-handle-bg: #ffffff;
+  --cui-slider-handle-border: #445870;
+  --cui-slider-handle-border-focus: #93aabf;
+  --cui-slider-focus-ring: 0 0 0 4px rgba(68, 88, 112, 0.18);
+  --cui-slider-tick-bg: #c7c7cc;
+  --cui-slider-tick-active-bg: #445870;
+  --cui-slider-tick-label-color: #6b6b70;
+  --cui-slider-tooltip-bg: #1c1c1f;
+  --cui-slider-tooltip-color: #ffffff;
+  --cui-slider-disabled-opacity: 0.5;
+
+  --cui-slider-track-size: 6px;
+  --cui-slider-handle-size: 18px;
+  --cui-slider-height: 20px;
+  --cui-slider-vertical-height: 210px;
+  --cui-slider-radius: 999px;
+}
+
+.cui-slider {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  box-sizing: border-box;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cui-slider *,
+.cui-slider *::before,
+.cui-slider *::after {
+  box-sizing: border-box;
+}
+
+.cui-slider-horizontal {
+  width: 100%;
+  height: var(--cui-slider-height);
+}
+
+.cui-slider-vertical {
+  width: var(--cui-slider-height);
+  height: var(--cui-slider-vertical-height);
+}
+
+.cui-slider-disabled {
+  opacity: var(--cui-slider-disabled-opacity);
+  pointer-events: none;
+}
+
+.cui-hidden {
+  display: none !important;
+}
+
+/* ---- track ---- */
+
+.cui-slider-track {
+  position: absolute;
+  border-radius: var(--cui-slider-radius);
+  background: var(--cui-slider-track-bg);
+  overflow: visible;
+}
+
+.cui-slider-horizontal .cui-slider-track {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--cui-slider-track-size);
+  transform: translateY(-50%);
+}
+
+.cui-slider-vertical .cui-slider-track {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--cui-slider-track-size);
+  transform: translateX(-50%);
+}
+
+.cui-slider-track-low,
+.cui-slider-selection,
+.cui-slider-track-high,
+.cui-slider-range-highlight {
+  position: absolute;
+}
+
+.cui-slider-track-low,
+.cui-slider-track-high {
+  background: var(--cui-slider-track-bg);
+}
+
+.cui-slider-selection {
+  background: var(--cui-slider-selection-bg);
+  border-radius: var(--cui-slider-radius);
+}
+
+.cui-slider-range-highlight {
+  background: var(--cui-slider-highlight-bg);
+}
+
+/* ---- handles ---- */
+
+.cui-slider-handle {
+  position: absolute;
+  width: var(--cui-slider-handle-size);
+  height: var(--cui-slider-handle-size);
+  border-radius: 50%;
+  background: var(--cui-slider-handle-bg);
+  border: 2px solid var(--cui-slider-handle-border);
+  cursor: pointer;
+  z-index: 1;
+  transition: box-shadow 120ms ease;
+}
+
+.cui-slider-handle:focus,
+.cui-slider-handle:focus-visible {
+  outline: none;
+  border-color: var(--cui-slider-handle-border-focus);
+  box-shadow: var(--cui-slider-focus-ring);
+}
+
+.cui-slider-horizontal .cui-slider-handle {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cui-slider-horizontal.cui-slider-rtl .cui-slider-handle {
+  transform: translate(50%, -50%);
+}
+
+.cui-slider-vertical .cui-slider-handle {
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cui-slider-handle-triangle {
+  width: 0;
+  height: 0;
+  background: transparent;
+  border-radius: 0;
+  border-width: 0 8px 12px 8px;
+  border-style: solid;
+  border-color: transparent transparent var(--cui-slider-handle-border) transparent;
+}
+
+/* ---- ticks ---- */
+
+.cui-slider-tick-container {
+  position: absolute;
+  inset: 0;
+}
+
+.cui-slider-tick {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cui-slider-tick-bg);
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cui-slider-vertical .cui-slider-tick {
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cui-slider-tick.cui-in-selection {
+  background: var(--cui-slider-tick-active-bg);
+}
+
+.cui-slider-tick-label-container {
+  position: relative;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--cui-slider-tick-label-color);
+  /* Each label is centered on its own tick, so the row of labels is
+     intentionally wider than the track itself (the first/last labels
+     half-overflow past its edges) — without this, inline-block labels
+     wrap onto a new line the moment they don't fit the container's box. */
+  white-space: nowrap;
+}
+
+/* Default (no explicit ticksPositions): labels flow normally, each sized to
+   an even share of the track width by JS — NOT absolutely positioned. */
+.cui-slider-tick-label {
+  display: inline-block;
+  vertical-align: top;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Explicit ticksPositions: JS sets `position: absolute` + a percentage
+   `left`/`top` directly on the element's inline style (which naturally wins
+   over this class), so no extra CSS is needed for that case. */
+
+/* ---- tooltips ---- */
+
+.cui-tooltip {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+  background: var(--cui-slider-tooltip-bg);
+  color: var(--cui-slider-tooltip-color);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.cui-tooltip.cui-in {
+  opacity: 1;
+}
+
+.cui-tooltip-arrow {
+  display: none;
+}
+
+.cui-slider-horizontal .cui-tooltip.top {
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+}
+
+.cui-slider-horizontal .cui-tooltip.bottom {
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+}
+
+.cui-slider-vertical .cui-tooltip.right {
+  left: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+
+.cui-slider-vertical .cui-tooltip.left {
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cui-tooltip,
+  .cui-slider-handle {
+    transition: none;
+  }
+}
+
+@media (hover: none) {
+  :root {
+    --cui-slider-handle-size: 24px;
+  }
+}

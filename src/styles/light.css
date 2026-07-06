@@ -1,0 +1,18 @@
+/*
+ * Explicit light theme values (same as the :root defaults in base.css).
+ * Applied when an instance is created with `theme: 'light'` (the default).
+ */
+[data-theme='light'] {
+  --cui-slider-track-bg: #e4e4e7;
+  --cui-slider-selection-bg: #445870;
+  --cui-slider-highlight-bg: rgba(68, 88, 112, 0.25);
+  --cui-slider-handle-bg: #ffffff;
+  --cui-slider-handle-border: #445870;
+  --cui-slider-handle-border-focus: #93aabf;
+  --cui-slider-focus-ring: 0 0 0 4px rgba(68, 88, 112, 0.18);
+  --cui-slider-tick-bg: #c7c7cc;
+  --cui-slider-tick-active-bg: #445870;
+  --cui-slider-tick-label-color: #6b6b70;
+  --cui-slider-tooltip-bg: #1c1c1f;
+  --cui-slider-tooltip-color: #ffffff;
+}

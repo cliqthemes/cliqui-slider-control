@@ -1,0 +1,62 @@
+{
+  "name": "@cliqthemes/cliq-slider-control",
+  "version": "0.1.0",
+  "description": "A modern, dependency-free range/slider control with an optional jQuery plugin bridge. A clean rewrite of the bootstrap-slider feature set.",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cliqthemes/cliqui-slider-control.git"
+  },
+  "homepage": "https://github.com/cliqthemes/cliqui-slider-control#readme",
+  "bugs": {
+    "url": "https://github.com/cliqthemes/cliqui-slider-control/issues"
+  },
+  "author": "CliqThemes",
+  "main": "./dist/cui-slider.umd.cjs",
+  "module": "./dist/cui-slider.js",
+  "types": "./types/index.d.ts",
+  "unpkg": "./dist/cui-slider.umd.cjs",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/cui-slider.js",
+      "require": "./dist/cui-slider.umd.cjs"
+    },
+    "./style.css": "./dist/cui-slider.css",
+    "./jquery": {
+      "types": "./types/jquery.d.ts",
+      "import": "./dist/cui-slider-jquery.js"
+    }
+  },
+  "files": [
+    "dist",
+    "types"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-extra.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "slider",
+    "range",
+    "range-slider",
+    "input-range",
+    "jquery-plugin",
+    "form-control"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "jquery": "^4.0.0",
+    "jsdom": "^25.0.1",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.8"
+  }
+}
